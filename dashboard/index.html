@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard | Lumina</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Outfit:wght@100..900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css">
+    <style>
+        .dash-grid {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            min-height: 100vh;
+        }
+
+        .dash-sidebar {
+            border-right: 1px solid var(--glass-border);
+            padding: 2rem;
+        }
+
+        .dash-link {
+            display: block;
+            padding: 1rem;
+            color: #888;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            transition: all 0.2s;
+        }
+
+        .dash-link.active,
+        .dash-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+        }
+
+        .dash-main {
+            padding: 3rem;
+        }
+
+        .stat-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .chart-placeholder {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(180deg, rgba(0, 240, 255, 0.1) 0%, rgba(0, 0, 0, 0) 100%);
+            border-bottom: 2px solid var(--accent-cyan);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .chart-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 20 L0 10 Q25 0 50 10 T100 5 V20 Z" fill="rgba(0,240,255,0.2)"/></svg>');
+            background-size: 100% 100%;
+            animation: slideChart 5s infinite linear;
+        }
+
+        @keyframes slideChart {
+            from {
+                background-position: 0 0;
+            }
+
+            to {
+                background-position: 100px 0;
+            }
+        }
+
+        .live-dot {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background: #0f0;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #0f0;
+            margin-right: 10px;
+            animation: pulseDot 1s infinite alternate;
+        }
+
+        @keyframes pulseDot {
+            from {
+                opacity: 0.5;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="noise-overlay"></div>
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <div class="dash-grid">
+        <aside class="dash-sidebar">
+            <div class="brand" style="margin-bottom: 3rem;"><a href="/">Lumina</a></div>
+            <nav>
+                <a href="#" class="dash-link active">Overview</a>
+                <a href="#" class="dash-link">Bookings</a>
+                <a href="#" class="dash-link">Queue Management</a>
+                <a href="#" class="dash-link">Clients</a>
+                <a href="#" class="dash-link">Settings</a>
+                <div style="margin-top: 5rem; border-top: 1px solid #333; padding-top: 2rem;">
+                    <a href="/" class="dash-link" style="color: #ff5555;">Log Out</a>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="dash-main">
+            <header style="display: flex; justify-content: space-between; margin-bottom: 3rem;">
+                <div>
+                    <h1 style="font-size: 2rem;">Dashboard</h1>
+                    <p style="color: #888;">Welcome back, Admin.</p>
+                </div>
+                <div class="glass-card" style="padding: 0.5rem 1.5rem; display: flex; align-items: center;">
+                    <span class="live-dot"></span> System Operational
+                </div>
+            </header>
+
+            <div class="stat-row">
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div style="color: #888; font-size: 0.9rem;">Total Appointments</div>
+                    <div style="font-size: 2.5rem; font-weight: 700;">1,248</div>
+                    <div style="color: var(--accent-cyan); font-size: 0.8rem;">+12% this week</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div style="color: #888; font-size: 0.9rem;">Active Queue</div>
+                    <div style="font-size: 2.5rem; font-weight: 700;">14</div>
+                    <div style="color: #orange; font-size: 0.8rem;">~18m avg wait</div>
+                </div>
+                <div class="glass-card" style="padding: 1.5rem;">
+                    <div style="color: #888; font-size: 0.9rem;">Revenue</div>
+                    <div style="font-size: 2.5rem; font-weight: 700;">$42.5k</div>
+                    <div style="color: var(--accent-cyan); font-size: 0.8rem;">On track</div>
+                </div>
+            </div>
+
+            <div class="glass-card" style="padding: 2rem;">
+                <h3 style="margin-bottom: 1.5rem;">Real-time Activity</h3>
+                <div class="chart-placeholder">
+                    <div class="chart-line"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

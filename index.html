@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumina | Premium Service Platform</title>
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,100..900&family=Outfit:wght@100..900&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <!-- Global FX -->
+  <canvas id="stars-canvas"></canvas>
+  <div class="cursor-dot"></div>
+  <div class="cursor-outline"></div>
+
+  <div id="app">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <a href="/" class="brand" style="text-decoration:none;">Lumina</a>
+      <div class="nav-links">
+        <a href="/services" class="nav-item">Services</a>
+        <a href="#how-it-works" class="nav-item">How it works</a>
+        <a href="#contact" class="nav-item">Contact</a>
+      </div>
+      <!-- Button removed as requested -->
+    </nav>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="hero-bg-glow" id="hero-glow"></div>
+
+        <h1 class="hero-headline">
+          <div class="split-line">Make waiting</div>
+          <div class="split-line text-gradient">feel premium.</div>
+        </h1>
+
+        <p class="hero-sub">Lumina turns booking into a guided, real-time experience — from appointment to queue to
+          completion.</p>
+
+        <div class="cta-group">
+          <a href="#" class="btn-magnetic btn-primary" id="launch-demo-btn">Launch Demo</a>
+          <a href="#how-it-works" class="btn-magnetic">See How It Works</a>
+        </div>
+
+        <!-- Apple/Samsung Style Status Card -->
+        <div class="status-card-clean glass-card"
+          style="margin-top: 4rem; padding: 1.5rem 3rem; display: flex; align-items: center; gap: 2rem; border-radius: 100px; background: rgba(255,255,255,0.02);">
+          <div
+            style="display: flex; align-items: center; gap: 0.5rem; color: var(--accent-cyan); font-weight: 600; font-size: 0.9rem;">
+            <span class="live-dot"
+              style="background:var(--accent-cyan); width:8px; height:8px; border-radius:50%; box-shadow:0 0 10px var(--accent-cyan);"></span>
+            Live
+          </div>
+          <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1);"></div>
+          <div style="font-size: 0.9rem; color: #ccc;">#03 in Queue</div>
+          <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1);"></div>
+          <div style="font-size: 0.9rem; color: white;">Booking Confirmed</div>
+          <div style="width: 1px; height: 20px; background: rgba(255,255,255,0.1);"></div>
+          <div style="font-size: 0.9rem; color: #888;">Est. Time: <span style="color:white">12 min</span></div>
+        </div>
+      </section>
+
+      <!-- About Lumina Section -->
+      <section class="section scroll-reveal" style="padding-top: 2rem; padding-bottom: 2rem;">
+        <div class="content-max" style="max-width: 800px; text-align: center;">
+          <h2 class="section-title" style="margin-bottom: 2rem;">About <span class="text-gradient">Lumina</span></h2>
+          <p class="hero-sub" style="margin: 0 auto 2rem; max-width: 100%;">
+            Lumina is built for teams who care about experience. We turn booking into a guided, real-time flow that
+            feels like a premium product — not a form.
+          </p>
+          <p class="hero-sub" style="margin: 0 auto 3rem; max-width: 100%;">
+            From the moment a customer taps “Book,” clarity replaces chaos. Queues become transparent, updates feel
+            human, and your brand finally looks as polished as the service you deliver.
+          </p>
+
+          <div
+            style="text-align: left; display: inline-block; background: rgba(255,255,255,0.02); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+            <ul class="feature-list-small" style="font-size: 1.1rem; gap: 1rem; display: flex; flex-direction: column;">
+              <li style="color: white; margin-bottom: 0;">Designed to feel expensive: clean motion, calm UI, and
+                frictionless steps.</li>
+              <li style="color: white; margin-bottom: 0;">Real-time confidence: live queue status, smart notifications,
+                and fewer “are you open?” calls.</li>
+              <li style="color: white; margin-bottom: 0;">Proof & history: receipts, notes, timestamps — everything
+                tracked, nothing lost.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Existing Problem Section -->
+      <section class="section scroll-reveal">
+        <div class="content-max">
+          <h2 class="section-title">Most booking websites feel <span class="text-gradient">cheap.</span></h2>
+          <div class="problem-grid">
+            <div class="problem-card">
+              <span class="icon-lg">❌</span>
+              <h3>No Real-time Updates</h3>
+              <p>Customers are left guessing when you'll actually serve them.</p>
+            </div>
+            <div class="problem-card">
+              <span class="icon-lg">📉</span>
+              <h3>No Trust Signals</h3>
+              <p>Generic forms don't convey the premium quality of your brand.</p>
+            </div>
+            <div class="problem-card">
+              <span class="icon-lg">🕸️</span>
+              <h3>Status Clarity? Zero.</h3>
+              <p>The "black box" of scheduling kills the customer experience.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The Solution (3 Pillars) -->
+      <section class="section scroll-reveal">
+        <div class="content-max">
+          <h2 class="section-title">The <span class="text-gradient">Lumina</span> Solution.</h2>
+          <div class="pillars-grid">
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon">✨</div>
+              <h3>Smart Booking Wizard</h3>
+              <p>Guided flow that feels like an app, not a form.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon">🚦</div>
+              <h3>Live Queue Tracking</h3>
+              <p>Customers see status updates like food delivery.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <div class="pillar-icon">🧾</div>
+              <h3>Service Proof & History</h3>
+              <p>Receipts, notes, staff name, timestamps.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (Timeline) -->
+      <section id="how-it-works" class="section">
+        <h2 class="section-title text-center">How It Work</h2>
+        <div class="timeline-container">
+          <div class="timeline-line"></div>
+
+          <div class="timeline-item scroll-item">
+            <div class="timeline-dot">01</div>
+            <div class="timeline-content">
+              <h3>Book</h3>
+              <p>Select your service and preferred time in seconds.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item scroll-item right">
+            <div class="timeline-dot">02</div>
+            <div class="timeline-content">
+              <h3>Track</h3>
+              <p>Watch your position in queue with live stats.</p>
+            </div>
+          </div>
+
+          <div class="timeline-item scroll-item">
+            <div class="timeline-dot">03</div>
+            <div class="timeline-content">
+              <h3>Arrive & Confirm</h3>
+              <p>Seamless check-in and premium delivery.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pricing Section -->
+      <section id="pricing" class="section">
+        <div class="content-max">
+          <h2 class="section-title">Transparent Pricing</h2>
+
+          <div class="pricing-toggle-container">
+            <span class="toggle-label active" id="monthly-label">Monthly</span>
+            <div class="toggle-switch" id="pricing-switch">
+              <div class="switch-handle"></div>
+            </div>
+            <span class="toggle-label" id="yearly-label">Yearly <span
+                style="font-size:0.7em; color:var(--accent-cyan);">(-20%)</span></span>
+          </div>
+
+          <div class="pricing-grid">
+            <div class="glass-card pricing-card">
+              <h3>Starter</h3>
+              <div class="price">$<span class="price-num">19</span><span class="period">/mo</span></div>
+              <ul class="feature-list-small">
+                <li>1 Staff Member</li>
+                <li>Basic Booking Page</li>
+              </ul>
+              <button class="btn-secondary btn-magnetic" style="width:100%; margin-top:2rem;">Get Started</button>
+            </div>
+
+            <div class="glass-card pricing-card highlight">
+              <div class="badge">Most Popular</div>
+              <h3>Studio</h3>
+              <div class="price">$<span class="price-num">49</span><span class="period">/mo</span></div>
+              <ul class="feature-list-small">
+                <li>Up to 5 Staff</li>
+                <li>Live Queue Updates</li>
+                <li>SMS Reminders</li>
+              </ul>
+              <button class="btn-primary btn-magnetic" style="width:100%; margin-top:2rem;">Start Trial</button>
+            </div>
+
+            <div class="glass-card pricing-card">
+              <h3>Enterprise</h3>
+              <div class="price">Let's Talk</div>
+              <ul class="feature-list-small">
+                <li>Unlimited Staff</li>
+                <li>Custom API Access</li>
+                <li>Dedicated Support</li>
+              </ul>
+              <button class="btn-secondary btn-magnetic" style="width:100%; margin-top:2rem;">Contact Sales</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Booking Flow Container (Hidden by default) -->
+      <div id="booking-overlay" class="booking-overlay hidden">
+        <div class="booking-modal glass-panel">
+          <button id="close-booking" class="close-btn">&times;</button>
+          <div id="booking-steps">
+            <!-- Step 1: Services -->
+            <div class="step-content active" id="step-1">
+              <h2>Select Experience</h2>
+              <p class="step-sub">Choose your unparalleled service.</p>
+              <div class="service-select-grid">
+                <button class="service-opt">
+                  <span class="opt-icon">✨</span>
+                  <span>Premium Care</span>
+                </button>
+                <button class="service-opt">
+                  <span class="opt-icon">🚀</span>
+                  <span>Logistics</span>
+                </button>
+                <button class="service-opt">
+                  <span class="opt-icon">💎</span>
+                  <span>Vault Access</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Step 2: Confirmation Loading -->
+            <div class="step-content hidden" id="step-2">
+              <div class="queue-anim-container">
+                <div class="queue-status-text" id="queue-status">Confirming...</div>
+                <div class="queue-loader">
+                  <div class="loader-bar"></div>
+                </div>
+                <div class="queue-details hidden" id="queue-details">
+                  <div class="detail-row">
+                    <span>Position</span>
+                    <strong>#03</strong>
+                  </div>
+                  <div class="detail-row">
+                    <span>Est. Wait</span>
+                    <strong>12m</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Section -->
+      <section id="contact"
+        style="padding: 6rem 5%; text-align: center; border-top: 1px solid var(--glass-border); z-index: 5; position: relative;">
+        <h3 class="section-title" style="margin-bottom: 2rem; font-size: 2.5rem;">Contact Us</h3>
+
+        <div
+          style="font-size: 1.25rem; color: white; margin-bottom: 3rem; font-family: var(--font-heading); letter-spacing: 0.05em;">
+          mohammed.jaseim@gmail.com
+        </div>
+
+        <a href="mailto:mohammed.jaseim@gmail.com" class="btn-magnetic btn-primary" style="padding: 1rem 3rem;">
+          Email Us
+        </a>
+      </section>
+
+    </main>
+
+    <footer
+      style="text-align: center; padding: 4rem; border-top: 1px solid var(--glass-border); color: #444; font-size: 0.8rem;">
+      &copy; 2026 Lumina Platform. Designed & Engineered by Mohammed Jasim.
+    </footer>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
